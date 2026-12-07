@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>나의 실바니안 아틀리에</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --primary-brown: #5C4033;
+      --soft-brown: #8D6E63;
+      --sage-green: #88A47C;
+      --sage-light: #EBF1E8;
+      --rose-pink: #E5989B;
+      --rose-light: #FCEEEF;
+      --gold-accent: #D4A373;
+      --border-lace: #E6DCCF;
+      --shadow-soft: 0 6px 18px rgba(92, 64, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#E6DCCF 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--primary-brown);
+      font-family: 'Gowun Dodum', sans-serif;
+      padding-bottom: 86px;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(180deg, #FFF9F2 0%, #FDFBF7 100%);
+      border-bottom: 2px dashed var(--border-lace);
+      padding: 14px 20px 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--sage-green);
+      letter-spacing: 1.5px;
+      margin-bottom: 2px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: 'Gaegu', cursive;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--primary-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .tab-section { display: none; animation: fadeIn 0.22s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-lace);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-family: 'Gaegu', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      color: var(--primary-brown);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--sage-green); color: #fff; box-shadow: 0 4px 10px rgba(136, 164, 124, 0.3); }
+    .btn-pink { background: var(--rose-pink); color: #fff; box-shadow: 0 4px 10px rgba(229, 152, 155, 0.3); }
+    .btn-outline { background: #FFF; color: var(--primary-brown); border: 1.5px solid var(--border-lace); }
+    .btn-full { width: 100%; }
+
+    .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .chip {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      border: 1.5px solid var(--border-lace);
+      background: #FFF;
+      color: var(--soft-brown);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary-brown); color: #FFF; border-color: var(--primary-brown); }
+
+    .diary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .diary-item {
+      background: #FFF;
+      border: 1.5px solid var(--border-lace);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .diary-thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #F5EFE6; }
+    .diary-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .diary-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--rose-light);
+      color: var(--primary-brown);
+      margin-bottom: 4px;
+      width: fit-content;
+    }
+    .diary-badge.house { background: var(--sage-light); }
+    .diary-name { font-weight: bold; font-size: 14px; margin: 2px 0; line-height: 1.3; }
+    .diary-date { font-size: 11px; color: var(--soft-brown); margin-top: 4px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: var(--soft-brown); }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-lace);
+      border-radius: 12px;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 14px;
+      background: #FFFEFC;
+      color: var(--primary-brown);
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .canvas-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+      background: #F4EFE6;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--gold-accent);
+      touch-action: none;
+    }
+    canvas { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+    .photo-selector { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px; }
+    .select-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+    .select-thumb.selected { border-color: var(--rose-pink); opacity: 1; transform: scale(1.04); }
+
+    .sticker-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; }
+    .sticker-btn {
+      font-size: 22px;
+      background: #FFF9F2;
+      border: 1.5px solid var(--border-lace);
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 72px;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border-lace);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--soft-brown);
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary-brown); font-weight: bold; }
+    .nav-icon { font-size: 22px; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 40, 32, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-lace);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--soft-brown); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-sub">Sylvanian Atelier &amp; Lookbook</div>
+    <h1>
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M11 15C9 8 10 3 12.5 3C14.5 3 15 8 14.5 14" fill="#FFF" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+        <path d="M21 15C23 8 22 3 19.5 3C17.5 3 17 8 17.5 14" fill="#FFF" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="21" r="8" fill="#FFF" stroke="#5C4033" stroke-width="2"/>
+        <circle cx="13.5" cy="20" r="1.2" fill="#5C4033"/>
+        <circle cx="18.5" cy="20" r="1.2" fill="#5C4033"/>
+        <ellipse cx="16" cy="22.5" rx="1.5" ry="1" fill="#E5989B"/>
+      </svg>
+      나의 실바니안 아틀리에
+    </h1>
+  </header>
+
+  <div class="container">
+    <!-- 1. 기록장 -->
+    <section id="tab-diary" class="tab-section active">
+      <div class="filter-bar">
+        <button class="chip active" onclick="filterDiary('all', this)">전체 보기</button>
+        <button class="chip" onclick="filterDiary('dress', this)">👗 만든 옷</button>
+        <button class="chip" onclick="filterDiary('house', this)">🏡 집 꾸미기</button>
+        <button class="chip" onclick="filterDiary('prop', this)">🎀 미니어처 소품</button>
+      </div>
+
+      <button class="btn btn-pink btn-full" style="margin-bottom:14px;" onclick="openAddModal()">
+        📸 새 작품 사진 찍어 기록하기
+      </button>
+
+      <div id="diary-list" class="diary-grid"></div>
+      <div id="diary-empty" class="empty-state" style="display:none;">
+        <div style="font-size:40px; margin-bottom:8px;">🧵🏡</div>
+        <p>아직 등록된 작품이 없어요!<br>직접 만든 옷이나 꾸민 방을 찍어 기록해보세요.</p>
+      </div>
+    </section>
+
+    <!-- 2. 아트북 / 포토북 -->
+    <section id="tab-artbook" class="tab-section">
+      <div class="card">
+        <h2 class="card-title">📖 나만의 아트북 만들기</h2>
+        <div class="form-group">
+          <label>1. 사진 선택</label>
+          <div id="artbook-photos" class="photo-selector"></div>
+        </div>
+        <div class="form-group">
+          <label>2. 아트북 스타일</label>
+          <select id="artbook-theme" onchange="renderArtbook()">
+            <option value="magazine">🌿 숲속 매거진 표지</option>
+            <option value="stamp">💌 빈티지 우표 아트북</option>
+            <option value="polaroid">🍓 딸기크림 폴라로이드</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>3. 제목 &amp; 메모</label>
+          <input type="text" id="artbook-title" value="Sylvanian Atelier" oninput="renderArtbook()" style="margin-bottom:6px;">
+          <input type="text" id="artbook-subtitle" value="내가 만든 옷과 인테리어 기록 🌷" oninput="renderArtbook()">
+        </div>
+        <div class="form-group">
+          <label>4. 스티커 추가 (캔버스에서 터치해 움직이기)</label>
+          <div class="sticker-bar">
+            <button class="sticker-btn" onclick="addSticker('🎀')">🎀</button>
+            <button class="sticker-btn" onclick="addSticker('🌷')">🌷</button>
+            <button class="sticker-btn" onclick="addSticker('🍓')">🍓</button>
+            <button class="sticker-btn" onclick="addSticker('🧸')">🧸</button>
+            <button class="sticker-btn" onclick="addSticker('✨')">✨</button>
+            <button class="sticker-btn" onclick="addSticker('🧵')">🧵</button>
+            <button class="sticker-btn" onclick="clearStickers()" style="font-size:12px; width:auto; padding:0 10px;">지우기</button>
+          </div>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="artbook-canvas" width="720" height="960"></canvas>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="downloadArtbook()">
+          💾 아트북 이미지 저장 (PNG)
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 오르골 동영상 -->
+    <section id="tab-video" class="tab-section">
+      <div class="card">
+        <h2 class="card-title">🎬 오르골 동영상 만들기</h2>
+        <div class="form-group">
+          <label>1. 영상에 넣을 사진 선택 (최대 6장)</label>
+          <div id="video-photos" class="photo-selector"></div>
+          <div id="video-selected-count" style="font-size:12px; color:var(--rose-pink); margin-top:4px; font-weight:bold;">
+            선택된 사진: 0장
+          </div>
+        </div>
+        <div class="form-group">
+          <label>2. 오르골 음악 선택</label>
+          <select id="video-bgm">
+            <option value="forest">🎵 숲속의 아침 오르골</option>
+            <option value="teaparty">🎵 딸기 티파티 왈츠</option>
+            <option value="starlight">🎵 별빛 자장가</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>3. 영상 제목</label>
+          <input type="text" id="video-title" value="My Sylvanian Story">
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="video-canvas" width="720" height="720"></canvas>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="previewMusic()">🎵 미리듣기</button>
+          <button id="btn-render-video" class="btn btn-pink" style="flex:2;" onclick="createVideo()">🎥 영상 만들기 &amp; 저장</button>
+        </div>
+        <div id="video-status" style="text-align:center; font-size:13px; margin-top:10px; font-weight:bold;"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('diary', this)">
+      <span class="nav-icon">📒</span>
+      <span>기록장</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('artbook', this)">
+      <span class="nav-icon">📖</span>
+      <span>아트북</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('video', this)">
+      <span class="nav-icon">🎬</span>
+      <span>동영상</span>
+    </button>
+  </nav>
+
+  <!-- 추가 모달 -->
+  <div id="add-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 class="card-title">✨ 새 작품 기록하기</h2>
+      <div class="form-group">
+        <label>사진 선택 / 촬영</label>
+        <input type="file" id="input-photo" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)">
+        <img id="upload-preview" style="display:none; width:100%; max-height:220px; object-fit:cover; border-radius:14px; margin-top:10px;">
+      </div>
+      <div class="form-group">
+        <label>분류</label>
+        <select id="input-category">
+          <option value="dress">👗 직접 만든 인형 옷</option>
+          <option value="house">🏡 인테리어 / 집 꾸미기</option>
+          <option value="prop">🎀 미니어처 소품 만들기</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>작품 이름</label>
+        <input type="text" id="input-title" placeholder="예: 딸기 레이스 원피스, 이층집 거실">
+      </div>
+      <div class="form-group">
+        <label>재료 &amp; 메모</label>
+        <textarea id="input-memo" placeholder="만들면서 즐거웠던 점이나 재료 메모"></textarea>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeAddModal()">취소</button>
+        <button class="btn btn-primary" style="flex:2;" onclick="saveDiaryEntry()">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상세 모달 -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <img id="detail-img" style="width:100%; border-radius:16px; margin-bottom:12px;">
+      <span id="detail-badge" class="diary-badge"></span>
+      <h2 id="detail-title" class="card-title" style="margin-bottom:4px;"></h2>
+      <div id="detail-date" style="font-size:12px; color:var(--soft-brown); margin-bottom:10px;"></div>
+      <p id="detail-memo" style="background:#FFF; padding:12px; border-radius:12px; border:1px solid var(--border-lace); font-size:14px; line-height:1.5;"></p>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-outline" style="color:#C62828;" onclick="deleteCurrentEntry()">🗑 삭제</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="closeDetailModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const DB_NAME = 'SylvanianAtelierDB';
+  const STORE_NAME = 'entries';
+  let db, allEntries = [], currentFilter = 'all', uploadedBase64 = '', currentDetailId = null;
+  let selectedArtbookEntry = null, stickers = [], draggingIdx = -1, selectedVideoIds = [];
+
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains(STORE_NAME)) {
+          d.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+        }
+      };
+      req.onsuccess = (e) => { db = e.target.result; loadEntries().then(resolve); };
+      req.onerror = reject;
+    });
+  }
+
+  function loadEntries() {
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => {
+        allEntries = req.result.reverse();
+        renderDiaryList();
+        refreshSelectors();
+        resolve();
+      };
+    });
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    el.classList.add('active');
+    if (tab === 'artbook') {
+      if (!selectedArtbookEntry && allEntries.length > 0) selectedArtbookEntry = allEntries[0];
+      renderArtbook();
+    } else if (tab === 'video') {
+      drawVideoIdleCanvas();
+    }
+  }
+
+  function filterDiary(cat, el) {
+    currentFilter = cat;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    renderDiaryList();
+  }
+
+  function getCategoryLabel(cat) {
+    if (cat === 'dress') return '👗 만든 옷';
+    if (cat === 'house') return '🏡 집 꾸미기';
+    return '🎀 미니어처 소품';
+  }
+
+  function renderDiaryList() {
+    const list = document.getElementById('diary-list');
+    const empty = document.getElementById('diary-empty');
+    const items = currentFilter === 'all' ? allEntries : allEntries.filter(i => i.category === currentFilter);
+    list.innerHTML = '';
+    if (!items.length) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    items.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'diary-item';
+      div.onclick = () => openDetailModal(item);
+      div.innerHTML = `
+        <img class="diary-thumb" src="${item.image}" alt="${item.title}">
+        <div class="diary-info">
+          <div>
+            <span class="diary-badge ${item.category}">${getCategoryLabel(item.category)}</span>
+            <div class="diary-name">${item.title}</div>
+          </div>
+          <div class="diary-date">${item.date}</div>
+        </div>`;
+      list.appendChild(div);
+    });
+  }
+
+  function openAddModal() {
+    uploadedBase64 = '';
+    document.getElementById('input-photo').value = '';
+    document.getElementById('upload-preview').style.display = 'none';
+    document.getElementById('input-title').value = '';
+    document.getElementById('input-memo').value = '';
+    document.getElementById('add-modal').classList.add('open');
+  }
+  function closeAddModal() { document.getElementById('add-modal').classList.remove('open'); }
+
+  function handlePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const MAX = 900;
+        let w = img.width, h = img.height;
+        if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
+        else if (h > MAX) { w *= MAX / h; h = MAX; }
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        uploadedBase64 = c.toDataURL('image/jpeg', 0.88);
+        const prev = document.getElementById('upload-preview');
+        prev.src = uploadedBase64;
+        prev.style.display = 'block';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveDiaryEntry() {
+    if (!uploadedBase64) { alert('사진을 먼저 선택해주세요!'); return; }
+    const title = document.getElementById('input-title').value.trim() || '나의 작품';
+    const category = document.getElementById('input-category').value;
+    const memo = document.getElementById('input-memo').value.trim() || '소중한 실바니안 기록';
+    const now = new Date();
+    const date = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).add({ title, category, memo, date, image: uploadedBase64 });
+    tx.oncomplete = () => { closeAddModal(); loadEntries(); };
+  }
+
+  function openDetailModal(item) {
+    currentDetailId = item.id;
+    document.getElementById('detail-img').src = item.image;
+    document.getElementById('detail-badge').textContent = getCategoryLabel(item.category);
+    document.getElementById('detail-title').textContent = item.title;
+    document.getElementById('detail-date').textContent = '기록일: ' + item.date;
+    document.getElementById('detail-memo').textContent = item.memo;
+    document.getElementById('detail-modal').classList.add('open');
+  }
+  function closeDetailModal() { document.getElementById('detail-modal').classList.remove('open'); }
+  function deleteCurrentEntry() {
+    if (!confirm('삭제할까요?')) return;
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).delete(currentDetailId);
+    tx.oncomplete = () => { closeDetailModal(); loadEntries(); };
+  }
+
+  function refreshSelectors() {
+    const artBox = document.getElementById('artbook-photos');
+    artBox.innerHTML = '';
+    allEntries.forEach((item, idx) => {
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.className = 'select-thumb' + ((selectedArtbookEntry && selectedArtbookEntry.id === item.id) || (!selectedArtbookEntry && idx === 0) ? ' selected' : '');
+      img.onclick = () => {
+        selectedArtbookEntry = item;
+        document.getElementById('artbook-subtitle').value = item.title;
+        refreshSelectors();
+        renderArtbook();
+      };
+      artBox.appendChild(img);
+    });
+
+    const vidBox = document.getElementById('video-photos');
+    vidBox.innerHTML = '';
+    allEntries.forEach(item => {
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.className = 'select-thumb' + (selectedVideoIds.includes(item.id) ? ' selected' : '');
+      img.onclick = () => {
+        if (selectedVideoIds.includes(item.id)) selectedVideoIds = selectedVideoIds.filter(id => id !== item.id);
+        else if (selectedVideoIds.length < 6) selectedVideoIds.push(item.id);
+        else { alert('최대 6장까지 선택 가능합니다.'); return; }
+        document.getElementById('video-selected-count').textContent = `선택된 사진: ${selectedVideoIds.length}장`;
+        refreshSelectors();
+        drawVideoIdleCanvas();
+      };
+      vidBox.appendChild(img);
+    });
+  }
+
+  function addSticker(emoji) {
+    stickers.push({ emoji, x: 160 + Math.random() * 400, y: 260 + Math.random() * 420 });
+    renderArtbook();
+  }
+  function clearStickers() { stickers = []; renderArtbook(); }
+
+  const artCanvas = document.getElementById('artbook-canvas');
+  function getCanvasPos(e) {
+    const rect = artCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (artCanvas.width / rect.width),
+      y: (clientY - rect.top) * (artCanvas.height / rect.height)
+    };
+  }
+  artCanvas.addEventListener('pointerdown', (e) => {
+    const pos = getCanvasPos(e);
+    for (let i = stickers.length - 1; i >= 0; i--) {
+      if (Math.hypot(pos.x - stickers[i].x, pos.y - (stickers[i].y - 20)) < 48) {
+        draggingIdx = i;
+        break;
+      }
+    }
+  });
+  artCanvas.addEventListener('pointermove', (e) => {
+    if (draggingIdx === -1) return;
+    const pos = getCanvasPos(e);
+    stickers[draggingIdx].x = pos.x;
+    stickers[draggingIdx].y = pos.y + 20;
+    renderArtbook();
+  });
+  artCanvas.addEventListener('pointerup', () => { draggingIdx = -1; });
+
+  function renderArtbook() {
+    const ctx = artCanvas.getContext('2d');
+    const W = artCanvas.width, H = artCanvas.height;
+    const theme = document.getElementById('artbook-theme').value;
+    const title = document.getElementById('artbook-title').value;
+    const subtitle = document.getElementById('artbook-subtitle').value;
+
+    ctx.fillStyle = theme === 'polaroid' ? '#FCEEEF' : (theme === 'stamp' ? '#F7F2E7' : '#FDFBF7');
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = theme === 'polaroid' ? '#E5989B' : '#88A47C';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+
+    ctx.fillStyle = '#5C4033';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 44px "Playfair Display", serif';
+    ctx.fillText(title, W / 2, 115);
+
+    const px = 80, py = 165, pw = W - 160, ph = 580;
+    const finish = () => {
+      ctx.fillStyle = theme === 'polaroid' ? '#E5989B' : '#88A47C';
+      ctx.beginPath(); ctx.roundRect(150, 775, W - 300, 42, 21); ctx.fill();
+      ctx.fillStyle = '#FFF';
+      ctx.font = 'bold 19px "Gowun Dodum", sans-serif';
+      ctx.fillText('SYLVANIAN HANDMADE & ROOM', W / 2, 803);
+
+      ctx.fillStyle = '#5C4033';
+      ctx.font = 'bold 30px "Gaegu", cursive';
+      ctx.fillText(subtitle, W / 2, 872);
+
+      ctx.font = '64px serif';
+      stickers.forEach(s => ctx.fillText(s.emoji, s.x, s.y));
+    };
+
+    if (selectedArtbookEntry) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.save();
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 24); ctx.clip();
+        const scale = Math.max(pw / img.width, ph / img.height);
+        ctx.drawImage(img, px + (pw - img.width * scale) / 2, py + (ph - img.height * scale) / 2, img.width * scale, img.height * scale);
+        ctx.restore();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 24); ctx.stroke();
+        finish();
+      };
+      img.src = selectedArtbookEntry.image;
+    } else {
+      ctx.fillStyle = '#EFE6D8'; ctx.fillRect(px, py, pw, ph);
+      finish();
+    }
+  }
+
+  function downloadArtbook() {
+    const a = document.createElement('a');
+    a.download = `Sylvanian_Artbook_${Date.now()}.png`;
+    a.href = artCanvas.toDataURL('image/png');
+    a.click();
+  }
+
+  const MELODIES = {
+    forest: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46],
+    teaparty: [659.25, 783.99, 1046.50, 987.77, 880.00, 783.99, 698.46, 523.25],
+    starlight: [392.00, 659.25, 587.33, 523.25, 493.88, 523.25, 587.33, 523.25]
+  };
+
+  function createOrgelStream(key, sec) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const dest = ctx.createMediaStreamDestination();
+    const notes = MELODIES[key] || MELODIES.forest;
+    for (let i = 0; i < Math.ceil(sec / 0.45); i++) {
+      const t = ctx.currentTime + i * 0.45;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[i % notes.length], t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.8);
+      osc.connect(gain); gain.connect(dest); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.85);
+    }
+    return { ctx, stream: dest.stream };
+  }
+
+  function previewMusic() {
+    const { ctx } = createOrgelStream(document.getElementById('video-bgm').value, 3.6);
+    setTimeout(() => ctx.close(), 4000);
+  }
+
+  function drawVideoIdleCanvas() {
+    const c = document.getElementById('video-canvas'), ctx = c.getContext('2d');
+    ctx.fillStyle = '#FDFBF7'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#5C4033'; ctx.textAlign = 'center'; ctx.font = 'bold 34px "Gaegu", cursive';
+    ctx.fillText('🎬 사진을 선택하고 영상을 만들어보세요!', c.width / 2, c.height / 2);
+  }
+
+  async function createVideo() {
+    if (!selectedVideoIds.length) { alert('사진을 1장 이상 선택해주세요!'); return; }
+    const btn = document.getElementById('btn-render-video');
+    const status = document.getElementById('video-status');
+    btn.disabled = true;
+    status.textContent = '✨ 영상 제작 중...';
+
+    const items = selectedVideoIds.map(id => allEntries.find(e => e.id === id)).filter(Boolean);
+    const imgs = await Promise.all(items.map(it => new Promise(res => {
+      const im = new Image(); im.onload = () => res({ img: im, title: it.title }); im.src = it.image;
+    })));
+
+    const c = document.getElementById('video-canvas'), ctx = c.getContext('2d');
+    const secPer = 2.4, total = imgs.length * secPer;
+    const { ctx: actx, stream: astream } = createOrgelStream(document.getElementById('video-bgm').value, total);
+    const stream = new MediaStream([...c.captureStream(30).getVideoTracks(), ...astream.getAudioTracks()]);
+    const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      actx.close();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+      a.download = `Sylvanian_Movie_${Date.now()}.webm`;
+      a.click();
+      btn.disabled = false;
+      status.textContent = '🎉 저장 완료!';
+    };
+
+    rec.start();
+    const start = performance.now();
+    function frame(now) {
+      const el = (now - start) / 1000;
+      if (el >= total) { rec.stop(); return; }
+      const idx = Math.min(Math.floor(el / secPer), imgs.length - 1);
+      const prog = (el % secPer) / secPer;
+      const cur = imgs[idx];
+      ctx.fillStyle = '#FDFBF7'; ctx.fillRect(0, 0, c.width, c.height);
+      const zoom = 1 + prog * 0.07;
+      const sc = Math.max((c.width - 110) / cur.img.width, (c.height - 170) / cur.img.height) * zoom;
+      ctx.drawImage(cur.img, (c.width - cur.img.width * sc) / 2, 45 + ((c.height - 170) - cur.img.height * sc) / 2, cur.img.width * sc, cur.img.height * sc);
+      ctx.fillStyle = '#5C4033'; ctx.textAlign = 'center'; ctx.font = 'bold 34px "Gaegu", cursive';
+      ctx.fillText(cur.title, c.width / 2, c.height - 55);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('DOMContentLoaded', initDB);
+</script>
+</body>
+</html>
